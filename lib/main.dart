@@ -40,24 +40,67 @@ class _KosListPageState extends State<KosListPage> {
     Kos('Kos Mawar', 'Singaraja', 950000),
     Kos('Kos Teratai', 'Sukasada', 600000),
   ];
+  String pencarian = '';
+  final Set<String> favorit = {};
 
   @override
   Widget build(BuildContext context) {
+    final hasil = daftar
+        .where((kos) => kos.nama.toLowerCase().contains(pencarian.toLowerCase()))
+        .toList();
+
     return Scaffold(
       appBar: AppBar(title: const Text('KosFinder Mini')),
       body: Padding(
         padding: const EdgeInsets.all(16),
-        child: ListView.builder(
-          itemCount: daftar.length,
-          itemBuilder: (context, index) {
-            final kos = daftar[index];
-            return Card(
-              child: ListTile(
-                title: Text(kos.nama),
-                subtitle: Text('${kos.lokasi} • Rp${kos.harga}/bulan'),
+        child: Column(
+          children: [
+            TextField(
+              decoration: const InputDecoration(
+                labelText: 'Cari nama kos',
+                prefixIcon: Icon(Icons.search),
+                border: OutlineInputBorder(),
               ),
-            );
-          },
+              onChanged: (teks) => setState(() => pencarian = teks),
+            ),
+            const SizedBox(height: 12),
+            Expanded(
+              child: hasil.isEmpty
+                  ? const Center(child: Text('Kos tidak ditemukan'))
+                  : ListView.builder(
+                      itemCount: hasil.length,
+                      itemBuilder: (context, index) {
+                        final kos = hasil[index];
+                        final disukai = favorit.contains(kos.nama);
+                        return Card(
+                          child: ListTile(
+                            title: Text(kos.nama),
+                            subtitle: Text(
+                              '${kos.lokasi} • Rp${kos.harga}/bulan',
+                            ),
+                            trailing: IconButton(
+                              tooltip: disukai
+                                  ? 'Hapus favorit'
+                                  : 'Tambah favorit',
+                              icon: Icon(
+                                disukai
+                                    ? Icons.favorite
+                                    : Icons.favorite_border,
+                              ),
+                              onPressed: () => setState(() {
+                                if (disukai) {
+                                  favorit.remove(kos.nama);
+                                } else {
+                                  favorit.add(kos.nama);
+                                }
+                              }),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+            ),
+          ],
         ),
       ),
     );
