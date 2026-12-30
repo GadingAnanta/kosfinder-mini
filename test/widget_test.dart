@@ -69,4 +69,24 @@ void main() {
     expect(find.byIcon(Icons.favorite), findsNothing);
     expect(find.byIcon(Icons.favorite_border), findsNWidgets(6));
   });
+
+  testWidgets('Tombol clear menghapus pencarian dan memulihkan 6 data', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const KosFinderMini());
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'mel');
+    await tester.pump();
+    expect(find.byType(Card), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.clear));
+    await tester.pump();
+    expect(find.byType(Card), findsNWidgets(6));
+  });
+
+  test('Format harga Rupiah memakai pemisah ribuan', () {
+    expect(formatRupiah(750000), '750.000');
+    expect(formatRupiah(600000), '600.000');
+  });
 }

@@ -1,17 +1,34 @@
-# kosfinder_mini
+# KosFinder Mini
 
-A new Flutter project.
+Aplikasi Flutter pertama dengan pendekatan vibe coding (iterasi kecil + review kode).
+Menampilkan data kos secara lokal (dummy data, tanpa backend dan tanpa package tambahan).
 
-## Getting Started
+## Fitur
 
-This project is a starting point for a Flutter application.
+- 6 data kos dummy (nama, lokasi, harga per bulan dengan format Rupiah).
+- Pencarian nama kos bersifat case-insensitive (`mel` = `MEL`).
+- Tombol clear pencarian dan empty state (`Kos tidak ditemukan`) jika tidak ada hasil.
+- Tombol favorit berbentuk ikon hati pada tiap kartu (`setState` lokal di memori).
 
-A few resources to get you started if this is your first Flutter project:
+## Cara Menjalankan
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+flutter pub get
+flutter run -d chrome
+# atau pilih perangkat Android:
+flutter devices
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Pengujian
+
+```bash
+flutter analyze
+flutter test
+```
+
+Widget test di `test/widget_test.dart` mencakup: menampilkan 6 data kos, pencarian `"mel"`, pencarian `"MEL"` (case-insensitive), empty state untuk `"xyz"`, toggle favorit dua kali (on -> off), tombol clear pencarian, dan format harga Rupiah.
+
+## Catatan State
+
+State favorit disimpan di memori (`Set<String>`) sehingga kembali kosong ketika aplikasi dimulai ulang. Penyimpanan permanen merupakan pengembangan lanjutan.
