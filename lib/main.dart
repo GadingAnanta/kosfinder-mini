@@ -40,8 +40,15 @@ class _KosListPageState extends State<KosListPage> {
     Kos('Kos Mawar', 'Singaraja', 950000),
     Kos('Kos Teratai', 'Sukasada', 600000),
   ];
+  final TextEditingController _searchController = TextEditingController();
   String pencarian = '';
   final Set<String> favorit = {};
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,10 +63,23 @@ class _KosListPageState extends State<KosListPage> {
         child: Column(
           children: [
             TextField(
-              decoration: const InputDecoration(
+              controller: _searchController,
+              textInputAction: TextInputAction.search,
+              onTapOutside: (_) => FocusScope.of(context).unfocus(),
+              decoration: InputDecoration(
                 labelText: 'Cari nama kos',
-                prefixIcon: Icon(Icons.search),
-                border: OutlineInputBorder(),
+                prefixIcon: const Icon(Icons.search),
+                border: const OutlineInputBorder(),
+                suffixIcon: pencarian.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: 'Hapus pencarian',
+                        icon: const Icon(Icons.clear),
+                        onPressed: () => setState(() {
+                          _searchController.clear();
+                          pencarian = '';
+                        }),
+                      ),
               ),
               onChanged: (teks) => setState(() => pencarian = teks),
             ),
