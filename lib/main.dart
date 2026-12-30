@@ -24,6 +24,17 @@ class KosFinderMini extends StatelessWidget {
   }
 }
 
+/// Format harga ke Rupiah dengan pemisah ribuan tanpa package tambahan.
+String formatRupiah(int harga) {
+  final digits = harga.toString();
+  final buffer = StringBuffer();
+  for (var i = 0; i < digits.length; i++) {
+    if (i > 0 && (digits.length - i) % 3 == 0) buffer.write('.');
+    buffer.write(digits[i]);
+  }
+  return buffer.toString();
+}
+
 class KosListPage extends StatefulWidget {
   const KosListPage({super.key});
 
@@ -96,7 +107,7 @@ class _KosListPageState extends State<KosListPage> {
                           child: ListTile(
                             title: Text(kos.nama),
                             subtitle: Text(
-                              '${kos.lokasi} • Rp${kos.harga}/bulan',
+                              '${kos.lokasi} • Rp${formatRupiah(kos.harga)}/bulan',
                             ),
                             trailing: IconButton(
                               tooltip: disukai
