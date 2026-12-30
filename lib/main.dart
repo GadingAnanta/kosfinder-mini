@@ -97,7 +97,16 @@ class _KosListPageState extends State<KosListPage> {
             const SizedBox(height: 12),
             Expanded(
               child: hasil.isEmpty
-                  ? const Center(child: Text('Kos tidak ditemukan'))
+                  ? const Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.search_off, size: 48, color: Colors.grey),
+                          SizedBox(height: 8),
+                          Text('Kos tidak ditemukan'),
+                        ],
+                      ),
+                    )
                   : ListView.builder(
                       itemCount: hasil.length,
                       itemBuilder: (context, index) {
@@ -117,6 +126,7 @@ class _KosListPageState extends State<KosListPage> {
                                 disukai
                                     ? Icons.favorite
                                     : Icons.favorite_border,
+                                color: disukai ? Colors.red : null,
                               ),
                               onPressed: () => setState(() {
                                 if (disukai) {
